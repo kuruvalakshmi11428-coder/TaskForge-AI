@@ -1,0 +1,73 @@
+{
+  "project": "TaskForge AI",
+  "repository": "click",
+  "base_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "total_plans": 5,
+  "plans": [
+    {
+      "id": "TF-001",
+      "category": "Argument Parsing",
+      "target_module": "src/click/parser.py",
+      "target_function": "add_option",
+      "target_line": 265,
+      "base_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+      "extension_score": 100,
+      "existing_description": "Adds a new option named `dest` to the parser.  The destination\nis not inferred (unlike with optparse) and needs to be explicitly\nprovided.  Action can be any of ``store``, ``store_const``,\n``append``, ``append_const`` or ``count``.\n\nThe `obj` can be used to identify the option in the order list\nthat is returned from the parser.",
+      "status": "RESEARCH_REQUIRED",
+      "novelty_verified": false,
+      "implementation_verified": false
+    },
+    {
+      "id": "TF-002",
+      "category": "Terminal Interaction",
+      "target_module": "src/click/termui.py",
+      "target_function": "prompt",
+      "target_line": 139,
+      "base_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+      "extension_score": 100,
+      "existing_description": null,
+      "status": "RESEARCH_REQUIRED",
+      "novelty_verified": false,
+      "implementation_verified": false
+    },
+    {
+      "id": "TF-003",
+      "category": "Testing Utilities",
+      "target_module": "src/click/testing.py",
+      "target_function": "invoke",
+      "target_line": 625,
+      "base_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+      "extension_score": 100,
+      "existing_description": "Invokes a command in an isolated environment.  The arguments are\nforwarded directly to the command line script, the `extra` keyword\narguments are passed to the :meth:`~clickpkg.Command.main` function of\nthe command.\n\nThis returns a :class:`Result` object.\n\n:param cli: the command to invoke\n:param args: the arguments to invoke. It may be given as an iterable\n             or a string. When given as string it will be interpreted\n             as a Unix shell command. More details at\n             :func:`shlex.split`.\n:param input: the input data for `sys.stdin`.\n:param env: the environment overrides.\n:param catch_exceptions: Whether to catch any other exceptions than\n                         ``SystemExit``. If :data:`None`, the value\n                         from :class:`CliRunner` is used.\n:param extra: the keyword arguments to pass to :meth:`main`.\n:param color: whether the output should contain color codes. The\n              application can still override this explicitly.\n:param context_settings: settings to pass to the\n    :class:`~click.Context` of the command. They take precedence\n    over the ``context_settings`` of the command. Unlike ``extra``,\n    they can hold a setting named like a parameter of this method,\n    such as ``color``.\n\n.. versionchanged:: 8.6.0\n    Added the ``context_settings`` parameter.\n\n.. versionadded:: 8.2\n    The result object has the ``output_bytes`` attribute with\n    the mix of ``stdout_bytes`` and ``stderr_bytes``, as the user would\n    see it in its terminal.\n\n.. versionchanged:: 8.2\n    The result object always returns the ``stderr_bytes`` stream.\n\n.. versionchanged:: 8.0\n    The result object has the ``return_value`` attribute with\n    the value returned from the invoked command.\n\n.. versionchanged:: 4.0\n    Added the ``color`` parameter.\n\n.. versionchanged:: 3.0\n    Added the ``catch_exceptions`` parameter.\n\n.. versionchanged:: 3.0\n    The result object has the ``exc_info`` attribute with the\n    traceback if available.",
+      "status": "RESEARCH_REQUIRED",
+      "novelty_verified": false,
+      "implementation_verified": false
+    },
+    {
+      "id": "TF-004",
+      "category": "Command Management",
+      "target_module": "src/click/core.py",
+      "target_function": "main",
+      "target_line": 1506,
+      "base_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+      "extension_score": 90,
+      "existing_description": "This is the way to invoke a script with all the bells and\nwhistles as a command line application.  This will always terminate\nthe application after a call.  If this is not wanted, ``SystemExit``\nneeds to be caught.\n\nThis method is also available by directly calling the instance of\na :class:`Command`.\n\n:param args: the arguments that should be used for parsing.  If not\n             provided, ``sys.argv[1:]`` is used.\n:param prog_name: the program name that should be used.  By default\n                  the program name is constructed by taking the file\n                  name from ``sys.argv[0]``.\n:param complete_var: the environment variable that controls the\n                     bash completion support.  The default is\n                     ``\"_<prog_name>_COMPLETE\"`` with prog_name in\n                     uppercase.\n:param standalone_mode: the default behavior is to invoke the script\n                        in standalone mode.  Click will then\n                        handle exceptions and convert them into\n                        error messages and the function will never\n                        return but shut down the interpreter.  If\n                        this is set to `False` they will be\n                        propagated to the caller and the return\n                        value of this function is the return value\n                        of :meth:`invoke`.\n:param windows_expand_args: Expand glob patterns, user dir, and\n    env vars in command line args on Windows.\n:param extra: extra keyword arguments are forwarded to the context\n              constructor.  See :class:`Context` for more information.\n\n.. versionchanged:: 8.0.1\n    Added the ``windows_expand_args`` parameter to allow\n    disabling command line arg expansion on Windows.\n\n.. versionchanged:: 8.0\n    When taking arguments from ``sys.argv`` on Windows, glob\n    patterns, user dir, and env vars are expanded.\n\n.. versionchanged:: 3.0\n   Added the ``standalone_mode`` parameter.",
+      "status": "RESEARCH_REQUIRED",
+      "novelty_verified": false,
+      "implementation_verified": false
+    },
+    {
+      "id": "TF-005",
+      "category": "Utility Functions",
+      "target_module": "src/click/utils.py",
+      "target_function": "open_file",
+      "target_line": 377,
+      "base_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+      "extension_score": 90,
+      "existing_description": "Open a file, with extra behavior to handle ``'-'`` to indicate\na standard stream, lazy open on write, and atomic write. Similar to\nthe behavior of the :class:`~click.File` param type.\n\nIf ``'-'`` is given to open ``stdout`` or ``stdin``, the stream is\nwrapped so that using it in a context manager will not close it.\nThis makes it possible to use the function without accidentally\nclosing a standard stream:\n\n.. code-block:: python\n\n    with open_file(filename) as f:\n        ...\n\n:param filename: The name or Path of the file to open, or ``'-'`` for\n    ``stdin``/``stdout``.\n:param mode: The mode in which to open the file.\n:param encoding: The encoding to decode or encode a file opened in\n    text mode.\n:param errors: The error handling mode.\n:param lazy: Wait to open the file until it is accessed. For read\n    mode, the file is temporarily opened to raise access errors\n    early, then closed until it is read again.\n:param atomic: Write to a temporary file and replace the given file\n    on close.\n\n.. versionadded:: 3.0",
+      "status": "RESEARCH_REQUIRED",
+      "novelty_verified": false,
+      "implementation_verified": false
+    }
+  ]
+}
