@@ -90,3 +90,26 @@ Future Roadmap
 Project Status
 
 Working research and engineering portfolio prototype under active development.
+## System Architecture
+
+```mermaid
+flowchart TD
+    A[React Dashboard] --> B[FastAPI Backend]
+    B --> C[Pipeline Controller]
+    C --> D[Repository Analyzer]
+    D --> E[Feature Discovery]
+    E --> F[Baseline Validator]
+    F --> G[Task Planner]
+    G --> H[Context Engine]
+    H --> I[API Inspector]
+    I --> J[AI Proposal Generator]
+    J <--> K[Ollama Qwen2.5 Coder]
+    J --> L[Proposal Reviewer]
+    L --> M[JSON Reports]
+    M --> B
+    L -. Experimental .-> N[AI Patch Generator]
+    O[Manual Reference Implementation] --> P[Git Worktree]
+    P --> Q[Feature and Regression Tests]
+    Q --> M
+```
+
