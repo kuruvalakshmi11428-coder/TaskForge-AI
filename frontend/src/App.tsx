@@ -57,6 +57,8 @@ const navigation = [
   { name: 'API Explorer', icon: Layers },
   { name: 'Reports', icon: FileJson },
   { name: 'Pipeline Control', icon: Terminal },
+  { name: 'Proposal Reviews', icon: CheckCircle2 },
+  { name: 'Implementation Validation', icon: Cpu },
 ]
 
 function App() {

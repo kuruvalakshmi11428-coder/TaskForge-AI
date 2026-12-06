@@ -83,6 +83,9 @@ def contexts():
 @app.get("/api/public-apis")
 def public_apis():
     return load_report("api_inventory.json")
+@app.get("/api/implementation-validation")
+def get_implementation_validation():
+    return load_report("implementation_validation.json")
 
 
 @app.get("/api/proposals")
@@ -173,3 +176,4 @@ def get_job(job_id: str):
 @app.get("/api/reviews")
 def get_proposal_reviews():
     return load_report("proposal_reviews.json")
+

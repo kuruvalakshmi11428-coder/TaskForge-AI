@@ -6,3 +6,4 @@ __pycache__/
 repositories/
 *.pyc
 .venv-click/
+workspaces/

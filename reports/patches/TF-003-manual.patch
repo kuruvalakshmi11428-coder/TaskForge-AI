@@ -1,0 +1,37 @@
+diff --git a/src/click/testing.py b/src/click/testing.py
+index ac9a93d..fde495a 100644
+--- a/src/click/testing.py
++++ b/src/click/testing.py
+@@ -293,6 +293,7 @@ class Result:
+         exit_code: int,
+         exception: BaseException | None,
+         exc_info: ExceptionInfo | None = None,
++        execution_time: float = 0.0,
+     ) -> None:
+         self.runner = runner
+         self.stdout_bytes = stdout_bytes
+@@ -302,6 +303,7 @@ class Result:
+         self.exit_code = exit_code
+         self.exception = exception
+         self.exc_info = exc_info
++        self.execution_time = execution_time
+ 
+     @property
+     def output(self) -> str:
+@@ -684,6 +686,8 @@ class CliRunner:
+             The result object has the ``exc_info`` attribute with the
+             traceback if available.
+         """
++        from time import perf_counter
++        started = perf_counter()
+         exc_info = None
+         if catch_exceptions is None:
+             catch_exceptions = self.catch_exceptions
+@@ -771,6 +775,7 @@ class CliRunner:
+                 output = outstreams[2].getvalue()
+ 
+         return Result(
++            execution_time=perf_counter() - started,
+             runner=self,
+             stdout_bytes=stdout,
+             stderr_bytes=stderr,

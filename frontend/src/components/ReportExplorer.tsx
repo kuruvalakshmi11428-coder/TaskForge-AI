@@ -56,6 +56,11 @@ const modules: Record<string, {
   collection: 'reviews',
   description: 'Inspect proposal quality scores and verification results.',
 },
+'Implementation Validation': {
+  endpoint: '/api/implementation-validation',
+  collection: '',
+  description: 'Inspect feature and regression validation results.',
+},
 }
 
 function formatKey(key: string) {
