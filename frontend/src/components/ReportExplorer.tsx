@@ -51,6 +51,11 @@ const modules: Record<string, {
     collection: '',
     description: 'Inspect and export repository intelligence reports.',
   },
+  'Proposal Reviews': {
+  endpoint: '/api/reviews',
+  collection: 'reviews',
+  description: 'Inspect proposal quality scores and verification results.',
+},
 }
 
 function formatKey(key: string) {
@@ -88,19 +93,19 @@ function ValueView({ value }: { value: unknown }) {
     </div>
   )
 }
-
 function RecordCard({ item }: { item: RecordData }) {
   const [expanded, setExpanded] = useState(false)
 
   const proposal = item.proposal as RecordData | undefined
 
   const title = String(
-    proposal?.title ??
-    item.name ??
-    item.file ??
-    item.function ??
-    item.target_function ??
-    item.id ??
+    proposal?.title ||
+    item.title ||
+    item.name ||
+    item.file ||
+    item.function ||
+    item.target_function ||
+    item.id ||
     'Report details'
   )
 
@@ -111,6 +116,9 @@ function RecordCard({ item }: { item: RecordData }) {
     item.task_id ??
     ''
   )
+
+
+
 
   return (
     <div className="overflow-hidden rounded-xl border border-zinc-800 bg-[#121214]">

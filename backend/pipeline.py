@@ -15,6 +15,7 @@ ENGINES = {
     "context": "context_engine.py",
     "api_inventory": "api_inspector.py",
     "generation": "ai_generator.py",
+    "review": "proposal_reviewer.py"
 }
 
 jobs = {}

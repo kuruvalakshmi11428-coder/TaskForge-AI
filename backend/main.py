@@ -170,3 +170,6 @@ def get_job(job_id: str):
             )
 
         return deepcopy(jobs[job_id])
+@app.get("/api/reviews")
+def get_proposal_reviews():
+    return load_report("proposal_reviews.json")

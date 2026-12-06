@@ -62,6 +62,11 @@ const engines = [
     name: 'AI Generation',
     description: 'Generate a proposal using the local AI model.',
   },
+  {
+  id: 'review',
+  name: 'Proposal Quality Review',
+  description: 'Evaluate generated feature specifications.',
+},
 ]
 
 export default function PipelineControl() {

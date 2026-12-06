@@ -1,0 +1,76 @@
+{
+    "project": "TaskForge AI",
+    "total_reviewed": 1,
+    "accepted_for_review": 1,
+    "revision_required": 0,
+    "rejected": 0,
+    "reviews": [
+        {
+            "task_id": "TF-003",
+            "title": "Enhanced Result Object with Detailed Timing Information",
+            "base_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+            "target_module": "src/click/testing.py",
+            "quality_score": 100,
+            "status": "ACCEPTED_FOR_REVIEW",
+            "checks": [
+                {
+                    "name": "Problem Definition",
+                    "passed": true,
+                    "details": "Checks whether a problem description is provided.",
+                    "weight": 15
+                },
+                {
+                    "name": "Feature Specification",
+                    "passed": true,
+                    "details": "Checks whether a feature description is provided.",
+                    "weight": 15
+                },
+                {
+                    "name": "Requirements",
+                    "passed": true,
+                    "details": "3 requirements provided.",
+                    "weight": 15
+                },
+                {
+                    "name": "Acceptance Criteria",
+                    "passed": true,
+                    "details": "4 acceptance criteria provided.",
+                    "weight": 15
+                },
+                {
+                    "name": "Edge Cases",
+                    "passed": true,
+                    "details": "3 edge cases provided.",
+                    "weight": 10
+                },
+                {
+                    "name": "Backward Compatibility",
+                    "passed": true,
+                    "details": "Checks whether compatibility is discussed.",
+                    "weight": 10
+                },
+                {
+                    "name": "Implementation Approach",
+                    "passed": true,
+                    "details": "Checks whether an implementation approach is provided.",
+                    "weight": 10
+                },
+                {
+                    "name": "Target Module",
+                    "passed": true,
+                    "details": "Target module: src/click/testing.py",
+                    "weight": 10
+                }
+            ],
+            "source_overlap": {
+                "existing_identifiers": [
+                    "Result"
+                ],
+                "unmatched_identifiers": []
+            },
+            "novelty_verified": false,
+            "implementation_verified": false,
+            "manual_review_required": true
+        }
+    ]
+}
