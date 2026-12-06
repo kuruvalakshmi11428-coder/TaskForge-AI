@@ -1,5 +1,7 @@
 import json
 from pathlib import Path
+from copy import deepcopy
+from backend.pipeline import start_job, jobs, lock
 
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
@@ -19,7 +21,7 @@ app.add_middleware(
         "http://localhost:5173",
         "http://127.0.0.1:5173"
     ],
-    allow_methods=["GET"],
+    allow_methods=["GET", "POST"],
     allow_headers=["*"]
 )
 
@@ -130,3 +132,41 @@ def overview():
         "validation_duration": baseline["duration_seconds"],
         "model": "qwen2.5-coder:7b"
     }
+@app.post("/api/pipeline/run/{engine}")
+def run_pipeline(engine: str):
+
+    try:
+        return start_job(engine)
+
+    except ValueError as error:
+        raise HTTPException(
+            status_code=400,
+            detail=str(error)
+        )
+
+    except RuntimeError as error:
+        raise HTTPException(
+            status_code=409,
+            detail=str(error)
+        )
+
+
+@app.get("/api/pipeline/jobs")
+def get_jobs():
+    with lock:
+        return {
+            "jobs": deepcopy(list(jobs.values()))
+        }
+
+
+@app.get("/api/pipeline/jobs/{job_id}")
+def get_job(job_id: str):
+
+    with lock:
+        if job_id not in jobs:
+            raise HTTPException(
+                status_code=404,
+                detail="Job not found"
+            )
+
+        return deepcopy(jobs[job_id])

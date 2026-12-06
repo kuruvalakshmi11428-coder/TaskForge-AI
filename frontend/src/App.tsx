@@ -1,4 +1,5 @@
 
+import PipelineControl from './components/PipelineControl'
 import ReportExplorer from './components/ReportExplorer'
 import { useEffect, useState } from 'react'
 import {
@@ -55,6 +56,7 @@ const navigation = [
   { name: 'Validation Lab', icon: ShieldCheck },
   { name: 'API Explorer', icon: Layers },
   { name: 'Reports', icon: FileJson },
+  { name: 'Pipeline Control', icon: Terminal },
 ]
 
 function App() {
@@ -448,7 +450,11 @@ function App() {
               </div>
             </>
           )}
-          {active !== 'Overview' && (
+          {active === 'Pipeline Control' && (
+  <PipelineControl />
+)}
+
+{active !== 'Overview' && active !== 'Pipeline Control' && (
   <ReportExplorer
     key={active}
     page={active}
