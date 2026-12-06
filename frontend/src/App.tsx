@@ -1,3 +1,5 @@
+
+import ReportExplorer from './components/ReportExplorer'
 import { useEffect, useState } from 'react'
 import {
   LayoutDashboard,
@@ -446,18 +448,14 @@ function App() {
               </div>
             </>
           )}
-
           {active !== 'Overview' && (
-            <div className="rounded-xl border border-zinc-800 bg-zinc-900/50 p-12 text-center">
-              <Layers className="mx-auto mb-4 text-indigo-400" size={40} />
+  <ReportExplorer
+    key={active}
+    page={active}
+  />
+)}
 
-              <h2 className="text-2xl font-bold">{active}</h2>
-
-              <p className="mt-3 text-zinc-400">
-                This module is awaiting frontend integration.
-              </p>
-            </div>
-          )}
+          
         </div>
       </main>
     </div>
